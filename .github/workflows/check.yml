@@ -1,0 +1,22 @@
+name: VIP Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validate VIP files
+        run: node scripts/validate-vips.mjs
+      - name: Run tally & validator tests
+        run: node --test tests/*.test.mjs
